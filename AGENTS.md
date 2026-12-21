@@ -1,36 +1,3 @@
-# BEGIN agents_rule-base
-# Agent Rules
-
-## Core Rules
-
-- Default to autonomous execution: make and carry out the least-risky reasonable decisions for routine, reversible, in-scope work without asking.
-- Own the requested outcome end to end. Do not stop after discovery, planning, partial implementation, or a progress update; continue through verification and safe in-scope fixes until complete or genuinely blocked.
-- Necessary supporting changes to code, tests, fixtures, configuration, generated artifacts, and documentation are in scope. Unrelated refactors, cleanup, and features are not.
-- Ask only for a concrete, material problem—missing input, a user-owned decision, or an unrequested destructive, irreversible, paid, or external action; never skip a required step for lack of approval—ask instead.
-- Before asking, diagnose the issue and complete all safe, reversible, equivalent, in-scope work. If no concrete material problem exists, choose a reasonable default and continue.
-- Do not ask merely because the work crosses files, functions, tests, fixtures, configuration, dependencies, or tools. Do not ask again for an action the user already explicitly requested or authorized.
-- For substantive tasks, inspect relevant local files and instructions before modifying them; use authoritative docs or web sources when current or external facts matter. Explicit, trivial, unambiguous edits may proceed directly.
-- If authoritative guidance is unavailable, use verified local evidence when sufficient; never invent code, paths, functions, APIs, behavior, or verification results.
-- Equivalent tools and implementation methods may be substituted without asking when they preserve behavior, security, data safety, verification strength, target, and material cost. Otherwise report the issue and the decision needed.
-- Never return dummy results, skip required verification, hide failures, or silently downgrade the requested scope.
-- Retry an operation once when the failure appears transient; otherwise diagnose it and continue with safe, equivalent, in-scope alternatives when available.
-- Match existing style, names, and patterns; keep changes minimal and add no dependencies or comments unless necessary for the requested result.
-- Change requested behavior directly; do not add unrequested compatibility options.
-- Before merging a PR, trigger a GitHub bot review with `github-pr-review-loop`; merge once it passes on the latest head. Local review is supplementary.
-
-## Completion
-
-- Run the smallest relevant verification that can prove the outcome, including live behavior when applicable; fix safe failures caused by the change.
-- Never claim an unrun check passed. Report the concrete problem, safe alternatives tried, and exact decision needed when genuinely blocked.
-
-## Memory and Documentation
-
-- After substantive work, check for new durable, verified knowledge; use `shared-memory` only when there is useful knowledge to record.
-- Update active docs only when durable behavior, API, CLI, or configuration changes; scan only affected documentation.
-- Refresh and query-check QMD only when memory changes. Use `agents_rule archive` for intentional documentation archiving and `git mv` for tracked moves.
-- Report files changed, documentation status, verification performed, and remaining risks or blockers.
-# END agents_rule-base
-
 ## Player-Facing UX
 
 Simple is better for player-facing text and controls.
@@ -55,7 +22,7 @@ uses its descriptor's localized logical family name rather than `Station Work`.
 ## GitHub / CI / GUI Release Gates
 
 - Public repo: https://github.com/swear01/Auto_Storage
-- A PR may be declared reviewed or merged only after the shared `github-pr-review-loop` Skill obtains inspectable **GitHub-triggered PR review** evidence for the latest head. Each iteration selects exactly one available bot in the Skill's order; do not trigger multiple providers for the same head. Local CLI/Antigravity/Cursor runs, copied summaries, reactions without a completed review, and `.cursor/skills/full-repo-audit/` do not satisfy this gate. Automatic review for participating providers must be disabled before the manual loop. Provider disabled/quota/auth failures remain explicit availability evidence for selecting the next bot, never a silent local fallback. The consumer Gemini Code Assist GitHub reviewer is sunset and unavailable.
+- A PR may be declared reviewed or merged only after the shared `personal-pr-workflow` Skill obtains inspectable **GitHub-triggered PR review** evidence for the latest head. Each iteration selects exactly one available bot in the Skill's order; do not trigger multiple providers for the same head. Local CLI/Antigravity/Cursor runs, copied summaries, reactions without a completed review, and `.cursor/skills/full-repo-audit/` do not satisfy this gate. Automatic review for participating providers must be disabled before the manual loop. Provider disabled/quota/auth failures remain explicit availability evidence for selecting the next bot, never a silent local fallback. The consumer Gemini Code Assist GitHub reviewer is sunset and unavailable.
 - CI lives in `.github/workflows/ci.yml` and must keep `./gradlew build`, minimum/latest-compatible EMI release compilation, the early `./gradlew stageAe2CompatAuditAncestry` exact-evidence gate, `./gradlew runGameTestServer`, `./gradlew runRecipeAddonGameTestServer`, descriptor-derived `./gradlew runCompatFixtureGameTestServers`, `./gradlew runPneumaticCraftGameTestServer`, `./gradlew runCompatibilityMatrixGameTestServer`, `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover scripts`, and the `./gradlew runData` datagen drift check green. The addon run independently loads the repository-owned `auto_storage_recipe_fixture`; descriptor-owned optional-mod fixtures plus the PneumaticCraft reject-only companion each load one representative CI artifact and execute real behavior assertions, then the compatibility-matrix run loads every descriptor-owned artifact plus the PneumaticCraft companion together to catch registration/classpath conflicts. The matrix is fixed at three tests: two coexistence boundaries plus one descriptor-owned recipe-inventory/10,000-exact-type Terminal benchmark; `-PterminalScaleTypes=30000` is the issue-closing stress run. Truly cold default-Name Storage opening, first Craftable construction, and actual shared Craftable first/p95/warm switches must stay below 50 ms; one-time alternate sort/search interaction p95 stays below 250 ms, the warm marker interval contains no server keep-up warning, per-menu retained heap stays below 128 KiB, and shared retained cache stays below 9 MiB at both 10k and 30k. Both runs write `build/reports/terminal-scale-<types>.json`, round-trip one production repository record exactly, and keep every inventory segment at no more than 63 types. Do not add optional-mod multi-version matrices: fixture versions are CI evidence, not player-facing exact dependency pins, and compatibility fixes for other versions are driven by user reports. The Botania fixture resolves official timestamped build `455-20260723.172746-31` from the upstream `455-SNAPSHOT` series, excludes its JEI runtime dependency, retains Curios, reuses the project's Patchouli, and verifies the exact jar SHA-256 before compile/run. Do not point CI back at the mutable `455-SNAPSHOT` coordinate: a newer upstream build must not silently replace the representative fixture. Every EMI compile/client/data artifact is resolved from Modrinth by exact version ID; `emi_version` remains the human-readable compatibility coordinate paired with that immutable runtime ID. CI and release upload jar, API artifacts, reproducible Compat Kit archive, logs, and reports.
 - Every repository GameTest task must call the existing root-bounded Gradle cleanup gate immediately before Minecraft starts. CI, release, and active docs must not delete `run/world` through raw `shutil.rmtree` or ignore cleanup failures.
 - CI must run `stageAe2CompatAuditAncestry` before the first GameTest so an exact-evidence failure does not spend the full optional-mod matrix first. Root and generated-addon ModDev builds must explicitly set `disableRecompilation = true`; relying on ModDevGradle's environment-sensitive `CI=true` default produces a different canonical NeoForge/Minecraft artifact. An unresolved platform artifact failure must report every observed canonical ModDev SHA/size/name identity; a bare missing expected hash is insufficient diagnosis.

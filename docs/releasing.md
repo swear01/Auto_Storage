@@ -117,7 +117,7 @@ Before tagging, require a clean `main`, green CI, the version-specific visual
 verdict, GitHub-triggered bot review evidence for every merged release PR, and
 `mod_version` equal to the intended tag without the leading `v`. Local CLI
 summaries and manual full-repository audits are not PR review evidence. Run the
-shared `github-pr-review-loop`: each iteration selects exactly one available bot,
+shared `personal-pr-workflow`: each iteration selects exactly one available bot,
 and the selected bot must report no actionable finding for the latest head. For
 the 0.3.0 SDK work merged by PR #35, retrospective PR #36 retains its exact
 `297b7a2b74..0d26517a88` base/head evidence and completed Codex result; Cursor's
