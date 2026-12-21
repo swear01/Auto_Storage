@@ -1,7 +1,7 @@
 {
-  "contract_sha256": "265cfe701378b81bf0bc52e75a616e51ea51c87ec41921725507580588ad9ff6",
+  "contract_sha256": "fa3f65964179651811c005159fd8ed835bc9469e909d84ef7da153c2666bcc8f",
   "files": {
-    "src/compat/mysticalagriculture/compat-module.json": "601a3c582d8e81ead2c8a7e28718647fa20f8d358ed34448ebe4ae363b7990a8",
+    "src/compat/mysticalagriculture/compat-module.json": "b0efa5062f55da6c35d5049abad82b3c4fbc9435130d30d86a8a72e939eb5b7a",
     "src/compat/mysticalagriculture/java/com/swear/autostorage/compat/mysticalagriculture/MysticalagricultureCompat.java": "c8923080597d8b52fd1a171f0a50e99f10816ac995fc97125ec26c3dabda0bb6",
     "src/compat/mysticalagriculture/java/com/swear/autostorage/compat/mysticalagriculture/MysticalagricultureCompatModule.java": "68554bbf6903aca0eba5df6bcda5955c5e84f1d44c8ad91db7a0bf286055fba2",
     "src/mysticalagricultureFixture/java/com/swear/autostorage/fixture/mysticalagriculture/MysticalagricultureFixtureMod.java": "ee96055ef14ee283dd86ee5e5df2fd8dea147a0700bb58130390321d55afbc1b",
