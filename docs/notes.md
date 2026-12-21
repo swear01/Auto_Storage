@@ -395,7 +395,7 @@ GitHub public repo:https://github.com/swear01/Auto_Storage 。目前版本以 `g
 
 ### GitHub-triggered PR review gate
 
-PR diff review 使用共享`github-pr-review-loop` Skill。每一輪只選 exactly one available
+PR diff review 使用共享`personal-pr-workflow` Skill。每一輪只選 exactly one available
 GitHub bot，依Codex、Cursor Bugbot、Gemini的順序判定；同一head不可同時觸發多個
 provider。選定bot必須留下明示涵蓋latest head SHA的completed review/comment/check；
 Bot回報disabled、usage limit、auth failure或其他availability error時保存GitHub URL

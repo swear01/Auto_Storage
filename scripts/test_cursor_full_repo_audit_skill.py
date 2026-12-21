@@ -98,7 +98,7 @@ class CursorFullRepoAuditSkillTests(unittest.TestCase):
         agents = (ROOT / "AGENTS.md").read_text()
         notes = (ROOT / "docs/notes.md").read_text()
         for required in (
-            "github-pr-review-loop",
+            "personal-pr-workflow",
             "GitHub-triggered PR review",
             "do not satisfy",
             "consumer Gemini Code Assist",
@@ -106,7 +106,7 @@ class CursorFullRepoAuditSkillTests(unittest.TestCase):
         ):
             self.assertIn(required, agents)
         for required in (
-            "github-pr-review-loop",
+            "personal-pr-workflow",
             "GitHub-triggered PR review gate",
             "exactly one available",
             "chatgpt-codex-connector[bot]",
