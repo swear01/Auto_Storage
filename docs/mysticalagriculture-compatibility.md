@@ -33,6 +33,10 @@ built-in exact crafting/smelting families without a custom module.
   coordinates;
 - required runtime companion: Cucumber `8.0.16`
   (`maven.modrinth:cucumber:8421rqFF`);
+- Cucumber compiles from the same Modrinth coordinate. `maven.blakesmods.com`,
+  the source used at audit time, returns 404 as of 2026-12-21; the Modrinth jar
+  is byte-identical (275588 bytes, SHA-256
+  `371f9551c676b76a39d5580be28f5cfeff364e131ad138fbf7108aeb2712f43f`);
 - audit: `compat/audits/mysticalagriculture/8.0.27.json`;
 - reviewed contract: `compat/contracts/mysticalagriculture.json`;
 - isolated recipe-inventory digest:

@@ -23,11 +23,6 @@
   ],
   "ancestry_dependencies": [
     {
-      "dependency": "com.blakebr0.cucumber:Cucumber:1.21.1-8.0.16",
-      "sha256": "371f9551c676b76a39d5580be28f5cfeff364e131ad138fbf7108aeb2712f43f",
-      "size": 275588
-    },
-    {
       "dependency": "com.blamejared.crafttweaker:CraftTweaker-neoforge-1.21:20.0.21",
       "sha256": "9ee01aa4bd9c86f11f7d88c665af7c91dff2c5010b4993ac02262d9c785bcd7d",
       "size": 3433362
@@ -36,6 +31,11 @@
       "dependency": "curse.maven:jade-324717:5591256",
       "sha256": "a01ed2813183ce53019fa2020db742719c7b20190d17595a563d0d09a411c175",
       "size": 656730
+    },
+    {
+      "dependency": "maven.modrinth:cucumber:8421rqFF",
+      "sha256": "371f9551c676b76a39d5580be28f5cfeff364e131ad138fbf7108aeb2712f43f",
+      "size": 275588
     },
     {
       "dependency": "mezz.jei:jei-1.21.1-common-api:19.16.1.156",

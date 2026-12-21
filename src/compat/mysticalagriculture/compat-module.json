@@ -5,9 +5,9 @@
   },
   "dependencies": [
     "maven.modrinth:mystical-agriculture:izIaJr8V",
-    "com.blakebr0.cucumber:Cucumber:1.21.1-8.0.16",
     "com.blamejared.crafttweaker:CraftTweaker-neoforge-1.21:20.0.21",
     "curse.maven:jade-324717:5591256",
+    "maven.modrinth:cucumber:8421rqFF",
     "mezz.jei:jei-1.21.1-common-api:19.16.1.156"
   ],
   "entrypoint": "com.swear.autostorage.compat.mysticalagriculture.MysticalagricultureCompatModule",
@@ -36,7 +36,6 @@
   },
   "repositories": [
     "https://api.modrinth.com/maven",
-    "https://maven.blakesmods.com",
     "https://maven.blamejared.com",
     "https://curse.cleanroommc.com"
   ],
